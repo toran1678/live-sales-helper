@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Surfaces & Ink (design-taste-frontend worktop tokens) */
+  --color-canvas: #f6f7f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eff1ee;
+  --color-border: #d8dcd6;
+  --color-border-strong: #bcc3ba;
+
+  --color-ink: #18191c;
+  --color-ink-secondary: #4a514c;
+  --color-ink-muted: #69706b;
+
+  /* Primary operational accent (deep botanical green, no neon/purple) */
+  --color-accent: #1f5c47;
+  --color-accent-hover: #174636;
+  --color-accent-soft: #e6f0ec;
+
+  /* Status colors (high contrast for POS/live operations) */
+  --color-status-draft: #8a5a14;
+  --color-status-draft-bg: #fdf5e6;
+  --color-status-open: #1d4e78;
+  --color-status-open-bg: #e9f2f9;
+  --color-status-sold: #1f5c47;
+  --color-status-sold-bg: #e6f0ec;
+  --color-status-cancel: #9e2a2b;
+  --color-status-cancel-bg: #fbeaea;
+
+  --font-sans: "Instrument Sans", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --space-shell: clamp(0.875rem, 2vw, 1.75rem);
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular numerals for prices, seq numbers, counts, and timestamps */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary tactile operational button (adapted from design-taste-frontend .ts-button) */
+.ts-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, transform 90ms ease-out;
+}
+
+.ts-button:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.ts-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ts-button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.ts-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ts-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 520;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.ts-button-secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-ink-muted);
+}
+
+.ts-button-secondary:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-button,
+  .ts-button-secondary {
+    transition: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
+

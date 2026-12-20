@@ -11,10 +11,10 @@
 ## 1단계: 기반 & MVP
 
 ### 1.1 프로젝트 스캐폴딩 & 개발 환경
-- [ ] 모노레포 기본 폴더 구조 생성 (`frontend/`, `backend/`, `print-agent/`, `docker-compose.yml`)
-- [ ] Backend(FastAPI) 초기 프로젝트 구성 (`requirements.txt` 또는 `pyproject.toml`, `app/main.py`, `/health`, `.env.example`)
-- [ ] Frontend(Next.js + React + Tailwind CSS) 초기 프로젝트 구성 및 `design-taste-frontend` 기준 디자인 토큰·공통 대시보드 레이아웃 설정
-- [ ] `docker-compose.yml` 및 환경변수 템플릿(`ADMIN_EMAILS`, DB URL, OAuth, API 키 암호화 키 등) 작성
+- [x] 모노레포 기본 폴더 구조 생성 (`frontend/`, `backend/`, `print-agent/`, `docker-compose.yml`)
+- [x] Backend(FastAPI) 초기 프로젝트 구성 (`requirements.txt` 또는 `pyproject.toml`, `app/main.py`, `/health`, `.env.example`)
+- [x] Frontend(Next.js + React + Tailwind CSS) 초기 프로젝트 구성 및 `design-taste-frontend` 기준 디자인 토큰·공통 대시보드 레이아웃 설정
+- [x] `docker-compose.yml` 및 환경변수 템플릿(`ADMIN_EMAILS`, DB URL, OAuth, API 키 암호화 키 등) 작성
 
 ### 1.2 DB 스키마 & 모델 구현
 - [ ] DB 연결 및 초기화(초기 SQLite / PostgreSQL 전환 가능 구조) 구성
